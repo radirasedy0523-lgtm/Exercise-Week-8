@@ -1,0 +1,88 @@
+#Week 8 Exercise
+
+#Upload Data
+
+student_data<- read.csv("C:/Users/User/Downloads/student_data.csv") 
+Student_fail<- Student_fail<- student_data[student_data$final_exam_mark< 40,] 
+
+#Student Fail
+Student_fail<-Student_fail<-student_data[student_data$final_exam_mark< 40,]
+View(Student_fail)
+
+mydata1<-student_data%>% filter(final_exam_mark> 40) %>% arrange(desc(final_exam_mark))
+View(mydata1)
+
+mydata2 <- student_data%>% select(student_id,coursework_mark,final_exam_mark)
+View(mydata2)
+
+#Select Function
+mydata2<- student_data%>% select (student_id, coursework_mark, final_exam_mark)
+View (mydata2)
+
+#Glimpse
+glimpse (student_data)
+Mutate
+
+mydata4<- student_data%>% mutate(Total_Mark=(coursework_mark final_exam_mark/200*100))
+View(mydata4)
+
+#Descriptive Statistics_______________________________________
+data (iris)
+head(iris)
+tail(iris)
+str (iris)
+
+min (irisspetal.width)
+max (irisspetal. Length)
+range (irisssepal. Length)
+sd(irisssepal.Length)
+summary(iris)
+
+#Quantile
+A<-c(170.2,181.5,188.9,163.9,166.4,163.7,160.4,175.8,181.5)
+quantile (A)
+
+#Counting Column And Row
+nrow(iris)
+ncol (iris)
+sum(is. na(irisSepal. Length))
+hist(iris$Sepal.Length,
+     main = "Histogram of Sepal Length“,
+     xlab = "Sepal Length (cm)",
+     ylab = "Frequency",
+     col = "lightblue",
+     border = "black")
+     
+data<-c(30,24, 26, 28, 29, 28,27,26, 32, 34, 13,15,14, 31, 29, 28,24, 25,30,34,35,27, 30, 34,44, 48)
+
+boxplot (data,main = "Boxplot")
+first_q<-quantile(data, 0.25) #this is 26
+third_q<-quantile(data,0.75) #this is 31.75
+inter_q<-quantile (data, 0.5)
+
+#Quartile
+iqr<-IQR(data) #this produces 5.75
+#lower extrme
+lower_extreme<-first_q - 1.5 * iqr
+upper_extreme<-third_q + 1.5 * iqr
+
+how to deal with outlier....................
+
+#Remove The Outlier 
+data_new<-data
+data_new <- data_new[! data_new<lower_extreme] 
+data_new <- data_new[! data_new>upper_extreme] 
+data_new
+
+#Replace the outlier with mean or average 
+data_new <- data
+avg <- round(mean (data_new)) #for the purpose of example we round up value 
+data_new[data_new<lower_extreme] <- avg 
+data_new[data_new>upper_extreme] <- avg
+data_new
+
+#replace fith upper extreme and Tower extreme value 
+data_new <- data 
+data_new[data_new<le] <- Tower_extreme 
+data_new[data_new>ue] <- upper_extreme
+data new
